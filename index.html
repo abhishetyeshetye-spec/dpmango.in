@@ -150,13 +150,31 @@ const prices=Object.fromEntries(products.map(p=>[p.grade,p.price]));
 const stock={};
 function stockElementId(g){return 'stock-'+g.replaceAll(' ','-');}
 function renderStock(g){
- const el=document.getElementById(stockElementId(g));
- if(!el)return;
- const value=stock[g];
- if(value===undefined){el.className='stock-status unknown';el.textContent='स्टॉक तपासत आहे…';return;}
- if(value===null){el.className='stock-status unknown';el.textContent='स्टॉक माहिती उपलब्ध नाही';return;}
- if(value<=0){el.className='stock-status unavailable';el.textContent='स्टॉक उपलब्ध नाही';}
- else {el.className='stock-status available';el.textContent=`स्टॉक उपलब्ध: ${value} बॉक्स`;}
+  const el=document.getElementById(stockElementId(g));
+  if(!el)return;
+
+  const value=stock[g];
+
+  if(value===undefined){
+    el.className='stock-status unknown';
+    el.textContent='Checking Stock...';
+    return;
+  }
+
+  if(value===null){
+    el.className='stock-status unknown';
+    el.textContent='Stock Information Unavailable';
+    return;
+  }
+
+  if(value<=0){
+    el.className='stock-status unavailable';
+    el.textContent='Out of Stock';
+  } else {
+    el.className='stock-status available';
+   el.textContent='Stock Available: ' + value + ' Boxes';
+  
+}
 }
 function watchStock(){
  products.forEach(p=>{
