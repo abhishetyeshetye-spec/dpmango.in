@@ -199,7 +199,7 @@ function watchStock(){
    }
   },err=>{
    const el=document.getElementById(stockElementId(p.grade));
-   if(el){el.className='stock-status unknown';el.textContent='स्टॉक लोड होत नाही';}
+   if(el){el.className='stock-status unknown';el.textContent='Unable to load stock';}
   });
  });
 }
